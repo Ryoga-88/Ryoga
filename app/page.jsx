@@ -4,12 +4,12 @@ import HomePhotos from "app/components/home-photos";
 import JsonLd from "app/components/json-ld";
 import PostCard from "app/components/post-card";
 import TravelMapPreview from "app/components/travel-map-preview";
-import curated from "app/contents/curated-photos.json";
 import photoMap from "app/contents/photo-map.json";
 // Archived home sections; keep the components and project page for later.
 // import ProjectCard from "app/components/project-card";
 // import Skills from "app/components/skills";
 // import projects from "app/contents/projects/projects";
+import { curatedPhotos } from "app/lib/curated-photos";
 import { getAllPosts } from "app/lib/posts";
 import { PERSON_ID, SITE, absoluteUrl, pageMetadata } from "app/lib/site";
 import { buildTravelLog } from "app/lib/travel-log.mjs";
@@ -40,7 +40,7 @@ function Section({ id, title, more, children }) {
 
 export default async function Home() {
   const posts = (await getAllPosts()).slice(0, 6);
-  const travelLog = buildTravelLog(curated.photos, photoMap);
+  const travelLog = buildTravelLog(curatedPhotos, photoMap);
 
   return (
     <div className="mx-auto max-w-page px-4 pt-10 sm:pt-14">
@@ -85,9 +85,9 @@ export default async function Home() {
         </Section>
       )}
 
-      {curated.photos.length > 0 && (
+      {curatedPhotos.length > 0 && (
         <Section id="photos" title="Photos" more={{ href: "/photos", label: "すべての写真" }}>
-          <HomePhotos photos={curated.photos} />
+          <HomePhotos photos={curatedPhotos} />
         </Section>
       )}
 
