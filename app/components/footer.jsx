@@ -17,11 +17,6 @@ export default function Footer() {
             </a>
           </li>
           <li>
-            <a href={SITE.sameAs[1]} rel="me noopener" className={linkClass}>
-              X
-            </a>
-          </li>
-          <li>
             <a href="/feed.xml" className={linkClass}>
               RSS
             </a>

@@ -23,7 +23,7 @@ export const metadata = {
     description: SITE.description,
     images: [{ url: SITE.image, width: 1176, height: 1176, alt: SITE.author }],
   },
-  twitter: { card: "summary", creator: SITE.twitter },
+  twitter: { card: "summary" },
   verification: { google: "duIULWMuN87iNsRpBQM9ChtbDg1qQ-Ct15oLlqt5HV0" },
   icons: { icon: "/favicon.ico" },
 };

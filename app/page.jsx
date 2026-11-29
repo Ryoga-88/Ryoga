@@ -66,11 +66,6 @@ export default async function Home() {
                 note
               </a>
             </li>
-            <li>
-              <a href={SITE.sameAs[1]} rel="me noopener" className="inline-block rounded-full bg-soft px-3.5 py-1.5 transition-colors hover:bg-tint">
-                X {SITE.twitter}
-              </a>
-            </li>
           </ul>
         </div>
       </section>
