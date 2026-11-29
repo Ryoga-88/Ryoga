@@ -42,6 +42,7 @@ COUNTRIES = {
     "KR": ("韓国", "South Korea"),
     "VA": ("バチカン", "Vatican City"),
     "CN": ("中国", "China"),
+    "EG": ("エジプト", "EG"),
 }
 UUID_PATTERN = re.compile(
     r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",

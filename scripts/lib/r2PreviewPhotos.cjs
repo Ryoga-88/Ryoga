@@ -1,4 +1,5 @@
 const { publicPhotoMetadata } = require("./publicPhotoMetadata.cjs");
+const { withPhotoCountryTitle } = require("./photoCountry.cjs");
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -54,7 +55,7 @@ function previewPhotos(manifest, curated) {
         Object.assign(result, { url: url.href, thumbnail: thumbnail.href, width: current.width, height: current.height, aspect: `${current.width} / ${current.height}` });
       } catch { /* Keep the verified trial URLs and their matching dimensions. */ }
     }
-    return result;
+    return withPhotoCountryTitle(result);
   });
 }
 

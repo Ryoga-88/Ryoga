@@ -1,6 +1,6 @@
-import curated from "app/contents/curated-photos.json";
 import Link from "next/link";
 import PageTitle from "app/components/page-title";
+import { curatedPhotos } from "app/lib/curated-photos";
 import { pageMetadata } from "app/lib/site";
 import Library from "./Library";
 
@@ -24,7 +24,7 @@ export default function PhotoListPage() {
           </div>
         </div>
       )}
-      <Library posts={curated.photos} />
+      <Library posts={curatedPhotos} />
     </div>
   );
 }

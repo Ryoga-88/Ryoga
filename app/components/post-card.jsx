@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CardPreview from "app/components/card-preview";
 import { formatDate } from "app/lib/site";
 
 // headingLevel: "h2" on list pages, "h3" under a section heading.
@@ -6,10 +7,7 @@ export default function PostCard({ post, headingLevel: Heading = "h3" }) {
   const content = (
     <>
       {/* Decorative miniature of the page; the real title follows below. */}
-      <div
-        aria-hidden="true"
-        className="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-card bg-tint transition-colors duration-300 group-hover:bg-tint-strong"
-      >
+      <CardPreview>
         <div className="post-paper">
           <div className="post-paper__inner">
             <p className="post-paper__title">{post.title}</p>
@@ -20,7 +18,7 @@ export default function PostCard({ post, headingLevel: Heading = "h3" }) {
             <p>{post.excerpt}</p>
           </div>
         </div>
-      </div>
+      </CardPreview>
       <Heading className="mt-3 line-clamp-2 text-[0.98rem] font-medium leading-[1.7] tracking-wide sm:text-[1.06rem]">
         {post.title}
       </Heading>

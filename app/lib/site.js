@@ -29,11 +29,10 @@ export const SITE = {
     "フジシール財団奨学生",
   ],
   image: "/images/eyecatch.jpg",
-  twitter: "@ryoga_8723",
   noteUser: "ryoga_hanafusa",
   // Profiles that belong to the same person; AI and search engines use these
   // to connect the accounts into one entity.
-  sameAs: ["https://note.com/ryoga_hanafusa", "https://x.com/ryoga_8723"],
+  sameAs: ["https://note.com/ryoga_hanafusa"],
 };
 
 export const absoluteUrl = (path = "/") => `${SITE.url}${path === "/" ? "/" : path}`;
@@ -117,7 +116,6 @@ export function pageMetadata({ title, description = SITE.description, path, imag
     },
     twitter: {
       card: images ? "summary_large_image" : "summary",
-      creator: SITE.twitter,
       title: shareTitle,
       description,
       images: ogImages.map((image) => image.url),

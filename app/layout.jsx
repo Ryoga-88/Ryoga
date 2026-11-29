@@ -4,6 +4,7 @@ import { NavigationTracker } from "app/components/back-link";
 import Footer from "app/components/footer";
 import JsonLd from "app/components/json-ld";
 import { ThemeProvider } from "app/components/theme-provider";
+import { isBooksPreviewEnabled } from "app/lib/books-preview.mjs";
 import { THEME_INIT_SCRIPT } from "app/lib/theme";
 import { FEED_ALTERNATES, SITE, absoluteUrl, personJsonLd } from "app/lib/site";
 
@@ -23,7 +24,7 @@ export const metadata = {
     description: SITE.description,
     images: [{ url: SITE.image, width: 1176, height: 1176, alt: SITE.author }],
   },
-  twitter: { card: "summary", creator: SITE.twitter },
+  twitter: { card: "summary" },
   verification: { google: "duIULWMuN87iNsRpBQM9ChtbDg1qQ-Ct15oLlqt5HV0" },
   icons: { icon: "/favicon.ico" },
 };
@@ -64,7 +65,7 @@ export default function RootLayout({ children }) {
           <a href="#main" className="skip-link">
             本文へスキップ
           </a>
-          <Header />
+          <Header showBooks={isBooksPreviewEnabled()} />
           <main id="main" className="flex-1">
             {children}
           </main>

@@ -5,6 +5,7 @@ const { execFile } = require("node:child_process");
 const { promisify } = require("node:util");
 const sharp = require("sharp");
 const { publicPhotoMetadata } = require("./publicPhotoMetadata.cjs");
+const { withPhotoCountryTitle } = require("./photoCountry.cjs");
 const { writePhotoMap } = require("./photoMap.cjs");
 const { withManifestLock } = require("./photoManifestLock.cjs");
 const { highResolutionSource, MINIMUM_EDGE } = require("./photoHighResolution.cjs");
@@ -77,7 +78,9 @@ function createStore(root = process.cwd()) {
     if (stamp !== catalogStamp) {
       const data = await readJson(catalogPath);
       // Recheck eligibility here so a stale import cannot reintroduce excluded countries.
-      data.photos = data.photos.filter((photo) => UUID.test(photo.id) && photo.countryCode && !EXCLUDED_COUNTRIES.has(photo.countryCode));
+      data.photos = data.photos
+        .filter((photo) => UUID.test(photo.id) && photo.countryCode && !EXCLUDED_COUNTRIES.has(photo.countryCode))
+        .map(withPhotoCountryTitle);
       catalogCache = data;
       catalogStamp = stamp;
     }

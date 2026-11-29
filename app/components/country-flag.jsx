@@ -11,6 +11,7 @@ const COUNTRIES = {
   "South Korea": "KR",
   "Vatican City": "VA",
   China: "CN",
+  Egypt: "EG",
 };
 
 const FLAG_IMAGES = {
@@ -26,11 +27,17 @@ const FLAG_IMAGES = {
   KR: "/images/flags/kr.svg",
   VA: "/images/flags/va.svg",
   CN: "/images/flags/cn.svg",
+  EG: "/images/flags/eg.svg",
 };
 
-export default function CountryFlag({ countryCode, category }) {
+export function resolveCountryCode({ countryCode, category }) {
   const code = (countryCode || COUNTRIES[category] || category || "").toUpperCase();
-  if (!/^[A-Z]{2}$/.test(code)) return null;
+  return /^[A-Z]{2}$/.test(code) ? code : null;
+}
+
+export default function CountryFlag({ countryCode, category }) {
+  const code = resolveCountryCode({ countryCode, category });
+  if (!code) return null;
 
   if (FLAG_IMAGES[code]) {
     return (

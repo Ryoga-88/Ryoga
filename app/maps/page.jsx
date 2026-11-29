@@ -1,6 +1,6 @@
-import curated from "app/contents/curated-photos.json";
 import photoMap from "app/contents/photo-map.json";
 import PageTitle from "app/components/page-title";
+import { curatedPhotos } from "app/lib/curated-photos";
 import { pageMetadata } from "app/lib/site";
 import { buildTravelLog } from "app/lib/travel-log.mjs";
 import TravelMap from "./TravelMap";
@@ -17,10 +17,10 @@ function mapPhoto({ id, url, thumbnail, width, height, aspect, title, date, loca
 }
 
 export default function MapsPage() {
-  const log = buildTravelLog(curated.photos, photoMap);
+  const log = buildTravelLog(curatedPhotos, photoMap);
   const places = log.places.map((place) => ({ ...place, photos: place.photos.map(mapPhoto) }));
-  const countryNames = Object.fromEntries(curated.photos.map((photo) => [photo.countryCode, photo.title]));
-  const countryCategories = Object.fromEntries(curated.photos.map((photo) => [photo.countryCode, photo.category]));
+  const countryNames = Object.fromEntries(curatedPhotos.map((photo) => [photo.countryCode, photo.title]));
+  const countryCategories = Object.fromEntries(curatedPhotos.map((photo) => [photo.countryCode, photo.category]));
 
   return (
     <div className="mx-auto max-w-page px-4 pt-10 sm:pt-14">

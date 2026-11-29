@@ -7,6 +7,8 @@
     "cloud:setup": "bash scripts/setupBlogCloud.sh",
     "blog:dev": "PHOTO_CURATION=0 next dev --webpack --hostname 0.0.0.0 --port 3000",
     "blog:build": "PHOTO_CURATION=0 SITE_PREVIEW=1 next build --webpack",
+    "books:preview": "BOOKS_PREVIEW=1 PHOTO_CURATION=0 next dev --webpack --hostname 127.0.0.1 --port 3004",
+    "books:add": "node scripts/addBook.mjs",
     "preview": "PHOTO_CURATION=0 SITE_PREVIEW=1 next build --webpack && PHOTO_CURATION=0 SITE_PREVIEW=1 next start --hostname 127.0.0.1 --port 3002",
     "photos:import": "python3 scripts/importApplePhotos.py",
     "photos:curate": "PHOTO_CURATION=1 next dev --webpack --hostname 127.0.0.1 --port 3000",

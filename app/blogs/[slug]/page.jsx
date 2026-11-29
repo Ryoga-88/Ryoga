@@ -45,7 +45,7 @@ export default async function BlogPostPage({ params }) {
       <article className="mt-5 sm:mt-7">
         <p className="text-sm tracking-wide text-muted">
           <Link href="/blogs" className="hover:text-ink">
-            Blog
+            Blogs
           </Link>
           <span aria-hidden="true"> / </span>
           {post.categoryLabel}

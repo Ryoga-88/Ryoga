@@ -1,15 +1,19 @@
+import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
+import BookCard from "app/components/book-card";
 import HomePhotos from "app/components/home-photos";
 import JsonLd from "app/components/json-ld";
 import PostCard from "app/components/post-card";
 import TravelMapPreview from "app/components/travel-map-preview";
-import curated from "app/contents/curated-photos.json";
 import photoMap from "app/contents/photo-map.json";
 // Archived home sections; keep the components and project page for later.
 // import ProjectCard from "app/components/project-card";
 // import Skills from "app/components/skills";
 // import projects from "app/contents/projects/projects";
+import { isBooksPreviewEnabled, isBooksPreviewRequest } from "app/lib/books-preview.mjs";
+import { getVisibleBooks } from "app/lib/books.mjs";
+import { curatedPhotos } from "app/lib/curated-photos";
 import { getAllPosts } from "app/lib/posts";
 import { PERSON_ID, SITE, absoluteUrl, pageMetadata } from "app/lib/site";
 import { buildTravelLog } from "app/lib/travel-log.mjs";
@@ -40,7 +44,9 @@ function Section({ id, title, more, children }) {
 
 export default async function Home() {
   const posts = (await getAllPosts()).slice(0, 6);
-  const travelLog = buildTravelLog(curated.photos, photoMap);
+  const travelLog = buildTravelLog(curatedPhotos, photoMap);
+  const showBooks = isBooksPreviewEnabled() && isBooksPreviewRequest(await headers());
+  const books = showBooks ? getVisibleBooks().slice(0, 6) : [];
 
   return (
     <div className="mx-auto max-w-page px-4 pt-10 sm:pt-14">
@@ -58,7 +64,6 @@ export default async function Home() {
             花房 亮雅
           </h1>
           <p className="mt-0.5 text-sm tracking-widest text-muted">{SITE.authorEn}</p>
-          <p className="mt-1 text-xs leading-relaxed text-muted">{SITE.authorReading} / HanafusaRyoga</p>
           <p className="mt-5 leading-[1.95] tracking-[0.03em]">{SITE.bio}</p>
           <ul className="mt-5 flex flex-wrap gap-2 text-sm">
             <li>
@@ -66,17 +71,12 @@ export default async function Home() {
                 note
               </a>
             </li>
-            <li>
-              <a href={SITE.sameAs[1]} rel="me noopener" className="inline-block rounded-full bg-soft px-3.5 py-1.5 transition-colors hover:bg-tint">
-                X {SITE.twitter}
-              </a>
-            </li>
           </ul>
         </div>
       </section>
 
       {posts.length > 0 && (
-        <Section id="blog" title="Blog" more={{ href: "/blogs", label: "すべての記事" }}>
+        <Section id="blog" title="Blogs" more={{ href: "/blogs", label: "すべての記事" }}>
           <div className="grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 md:gap-x-6">
             {posts.map((post) => (
               <PostCard key={post.href} post={post} />
@@ -85,15 +85,27 @@ export default async function Home() {
         </Section>
       )}
 
-      {curated.photos.length > 0 && (
+      {curatedPhotos.length > 0 && (
         <Section id="photos" title="Photos" more={{ href: "/photos", label: "すべての写真" }}>
-          <HomePhotos photos={curated.photos} />
+          <HomePhotos photos={curatedPhotos} />
         </Section>
       )}
 
       {travelLog.places.length > 0 && (
         <Section id="maps" title="Maps" more={{ href: "/maps", label: "旅の地図を見る" }}>
           <TravelMapPreview places={travelLog.places} trips={travelLog.trips} years={travelLog.years} />
+        </Section>
+      )}
+
+      {books.length > 0 && (
+        <Section id="books" title="Books" more={{ href: "/books", label: "すべての本" }}>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 md:gap-x-6">
+            {books.map((book) => (
+              <li key={book.slug} className="min-w-0">
+                <BookCard book={book} headingLevel="h3" />
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
 
