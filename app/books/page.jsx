@@ -1,7 +1,15 @@
 import Link from "next/link";
 import BookCard from "app/components/book-card";
 import PageTitle from "app/components/page-title";
+import { canReadLocalBooks } from "app/lib/books-request";
 import { getVisibleBooks } from "app/lib/books.mjs";
+import { pageMetadata } from "app/lib/site";
+
+export const metadata = pageMetadata({
+  title: "Books",
+  description: "花房亮雅の本棚。",
+  path: "/books",
+});
 
 const SORT_OPTIONS = [
   { value: "registered", label: "登録順", href: "/books" },
@@ -12,7 +20,7 @@ const SORT_OPTIONS = [
 export default async function BooksPage({ searchParams }) {
   const { sort } = await searchParams;
   const currentSort = SORT_OPTIONS.find((option) => option.value === sort) ?? SORT_OPTIONS[0];
-  const books = getVisibleBooks(currentSort.value);
+  const books = getVisibleBooks(currentSort.value, { includeLocal: await canReadLocalBooks() });
   return (
     <div className="mx-auto max-w-page px-4 pt-10 sm:pt-14">
       <PageTitle title="Books" />

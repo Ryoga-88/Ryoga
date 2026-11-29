@@ -75,15 +75,17 @@ function readBooksFromDirectory(directory, slugPattern, books) {
   }
 }
 
-export function getBooks() {
+export function getBooks({ includeLocal = false } = {}) {
   const books = new Map();
   readBooksFromDirectory(BOOKS_DIR, BOOK_SLUG_PATTERN, books);
-  if (isBooksPreviewEnabled()) readBooksFromDirectory(KINDLE_ENTRIES_DIR, KINDLE_BOOK_SLUG_PATTERN, books);
+  if (includeLocal && isBooksPreviewEnabled()) {
+    readBooksFromDirectory(KINDLE_ENTRIES_DIR, KINDLE_BOOK_SLUG_PATTERN, books);
+  }
   return [...books.values()].sort((a, b) => b.date.localeCompare(a.date) || a.order - b.order);
 }
 
-export function getVisibleBooks(sort) {
-  const books = getBooks().filter((book) => !book.sample);
+export function getVisibleBooks(sort, options) {
+  const books = getBooks(options).filter((book) => !book.sample);
   if (sort === "title") return books.sort(compareTitles);
   if (sort === "author") {
     return books.sort((a, b) =>
@@ -95,6 +97,6 @@ export function getVisibleBooks(sort) {
   return books;
 }
 
-export function getBook(slug) {
-  return getBooks().find((book) => book.slug === slug) ?? null;
+export function getBook(slug, options) {
+  return getBooks(options).find((book) => book.slug === slug) ?? null;
 }

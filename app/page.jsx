@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import BookCard from "app/components/book-card";
@@ -11,7 +10,7 @@ import photoMap from "app/contents/photo-map.json";
 // import ProjectCard from "app/components/project-card";
 // import Skills from "app/components/skills";
 // import projects from "app/contents/projects/projects";
-import { isBooksPreviewEnabled, isBooksPreviewRequest } from "app/lib/books-preview.mjs";
+import { canReadLocalBooks } from "app/lib/books-request";
 import { getVisibleBooks } from "app/lib/books.mjs";
 import { curatedPhotos } from "app/lib/curated-photos";
 import { getAllPosts } from "app/lib/posts";
@@ -45,8 +44,7 @@ function Section({ id, title, more, children }) {
 export default async function Home() {
   const posts = (await getAllPosts()).slice(0, 6);
   const travelLog = buildTravelLog(curatedPhotos, photoMap);
-  const showBooks = isBooksPreviewEnabled() && isBooksPreviewRequest(await headers());
-  const books = showBooks ? getVisibleBooks().slice(0, 6) : [];
+  const books = getVisibleBooks(undefined, { includeLocal: await canReadLocalBooks() }).slice(0, 6);
 
   return (
     <div className="mx-auto max-w-page px-4 pt-10 sm:pt-14">

@@ -1,12 +1,27 @@
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import BackLink from "app/components/back-link";
+import { canReadLocalBooks } from "app/lib/books-request";
 import { getBook } from "app/lib/books.mjs";
+import { pageMetadata } from "app/lib/site";
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const book = getBook(slug);
+  if (!book || book.sample) return { robots: { index: false, follow: false } };
+
+  return pageMetadata({
+    title: book.title,
+    description: book.author ? `${book.title} / ${book.author}` : book.title,
+    path: `/books/${book.slug}`,
+  });
+}
 
 export default async function BookPage({ params }) {
   const { slug } = await params;
-  const book = getBook(slug);
-  if (!book) notFound();
+  const includeLocal = await canReadLocalBooks();
+  const book = getBook(slug, { includeLocal });
+  if (!book || (book.sample && !includeLocal)) notFound();
 
   return (
     <div className="mx-auto max-w-article px-4 pt-4 sm:pt-8">

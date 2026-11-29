@@ -4,7 +4,6 @@ import { NavigationTracker } from "app/components/back-link";
 import Footer from "app/components/footer";
 import JsonLd from "app/components/json-ld";
 import { ThemeProvider } from "app/components/theme-provider";
-import { isBooksPreviewEnabled } from "app/lib/books-preview.mjs";
 import { THEME_INIT_SCRIPT } from "app/lib/theme";
 import { FEED_ALTERNATES, SITE, absoluteUrl, personJsonLd } from "app/lib/site";
 
@@ -65,7 +64,7 @@ export default function RootLayout({ children }) {
           <a href="#main" className="skip-link">
             本文へスキップ
           </a>
-          <Header showBooks={isBooksPreviewEnabled()} />
+          <Header />
           <main id="main" className="flex-1">
             {children}
           </main>

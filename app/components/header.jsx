@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/blogs", label: "Blogs" },
   { href: "/photos", label: "Photos" },
   { href: "/maps", label: "Maps" },
+  { href: "/books", label: "Books" },
 ];
 
 const linkClass =
@@ -18,11 +19,10 @@ const linkClass =
 const drawerLinkClass =
   "block rounded-xl px-3 py-3 text-lg tracking-wide text-muted transition-colors hover:bg-soft hover:text-ink aria-[current=page]:font-bold aria-[current=page]:text-ink";
 
-export default function Header({ showBooks = false }) {
+export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const navItems = showBooks ? [...NAV_ITEMS, { href: "/books", label: "Books" }] : NAV_ITEMS;
-  const currentItem = navItems.filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
+  const currentItem = NAV_ITEMS.filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
     .sort((a, b) => b.href.length - a.href.length)[0];
   const isCurrent = (href) => currentItem?.href === href;
 
@@ -44,7 +44,7 @@ export default function Header({ showBooks = false }) {
   }, [menuOpen]);
 
   const navLinks = (className, onNavigate) =>
-    navItems.map(({ href, label }) => (
+    NAV_ITEMS.map(({ href, label }) => (
       <li key={href}>
         <Link
           href={href}
