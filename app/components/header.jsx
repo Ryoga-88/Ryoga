@@ -8,7 +8,7 @@ import ThemeToggle from "app/components/theme-toggle";
 
 const NAV_ITEMS = [
   // Archived: { href: "/projects", label: "Projects" },
-  { href: "/blogs", label: "Blog" },
+  { href: "/blogs", label: "Blogs" },
   { href: "/photos", label: "Photos" },
   { href: "/maps", label: "Maps" },
 ];
@@ -18,10 +18,11 @@ const linkClass =
 const drawerLinkClass =
   "block rounded-xl px-3 py-3 text-lg tracking-wide text-muted transition-colors hover:bg-soft hover:text-ink aria-[current=page]:font-bold aria-[current=page]:text-ink";
 
-export default function Header() {
+export default function Header({ showBooks = false }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const currentItem = NAV_ITEMS.filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
+  const navItems = showBooks ? [...NAV_ITEMS, { href: "/books", label: "Books" }] : NAV_ITEMS;
+  const currentItem = navItems.filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
     .sort((a, b) => b.href.length - a.href.length)[0];
   const isCurrent = (href) => currentItem?.href === href;
 
@@ -43,7 +44,7 @@ export default function Header() {
   }, [menuOpen]);
 
   const navLinks = (className, onNavigate) =>
-    NAV_ITEMS.map(({ href, label }) => (
+    navItems.map(({ href, label }) => (
       <li key={href}>
         <Link
           href={href}
