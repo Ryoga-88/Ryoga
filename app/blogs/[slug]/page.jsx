@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import Markdown from "react-markdown";
 import { TbArrowLeft, TbArrowUpRight } from "react-icons/tb";
 import BackLink from "app/components/back-link";
 import JsonLd from "app/components/json-ld";
-import { getLocalPost, getLocalPosts } from "app/lib/posts";
+import { getLocalPosts, getPost } from "app/lib/posts";
 import { SITE, absoluteUrl, authorJsonLd, formatDate, pageMetadata } from "app/lib/site";
 
-export const dynamicParams = false;
+// Generate introductions for newly published notes when first visited.
+export const dynamic = "force-static";
+
+const getArticle = cache(getPost);
 
 export function generateStaticParams() {
   return getLocalPosts().map(({ slug }) => ({ slug }));
@@ -15,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = getLocalPost(slug);
+  const post = await getArticle(slug);
   if (!post) return {};
   return pageMetadata({
     title: post.title,
@@ -35,7 +39,7 @@ const markdownComponents = {
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const post = getLocalPost(slug);
+  const post = await getArticle(slug);
   if (!post) notFound();
 
   return (
@@ -68,9 +72,15 @@ export default async function BlogPostPage({ params }) {
           </ul>
         )}
 
-        <div className="article-body mt-10">
-          <Markdown components={markdownComponents}>{post.content}</Markdown>
-        </div>
+        {(post.content ?? post.excerpt) && (
+          <div className="article-body mt-10">
+            {post.content === undefined ? (
+              <p>{post.excerpt}</p>
+            ) : (
+              <Markdown components={markdownComponents}>{post.content}</Markdown>
+            )}
+          </div>
+        )}
 
         {post.externalUrl && (
           <aside className="mt-14 rounded-card bg-tint p-5 sm:p-6">

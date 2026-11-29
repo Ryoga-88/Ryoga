@@ -6,6 +6,7 @@ import { SITE, absoluteUrl } from "app/lib/site";
 
 const POSTS_DIR = path.join(process.cwd(), "app", "contents", "blogs");
 const FILE_PATTERN = /^(\d{4}-\d{2}-\d{2})-(.+)\.ja\.md$/;
+const NOTE_KEY_PATTERN = /^n[0-9a-z]{12}$/;
 const NOTE_REVALIDATE_SECONDS = 3600;
 
 const CATEGORY_LABELS = {
@@ -69,7 +70,6 @@ function readLocalPost(filename, date, slug) {
     description: truncate(text, 110),
     href: `/blogs/${slug}`,
     url: absoluteUrl(`/blogs/${slug}`),
-    external: false,
   });
 }
 
@@ -80,10 +80,6 @@ export function getLocalPosts() {
     .filter(Boolean)
     .map(([filename, date, slug]) => readLocalPost(filename, date, slug))
     .sort((a, b) => b.date.localeCompare(a.date));
-}
-
-export function getLocalPost(slug) {
-  return getLocalPosts().find((post) => post.slug === slug) ?? null;
 }
 
 function smallEyecatch(url) {
@@ -111,7 +107,10 @@ async function fetchNotePosts() {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const { data } = await response.json();
       for (const note of data.contents) {
-        if (note.status !== "published") continue;
+        if (note.status !== "published" || !NOTE_KEY_PATTERN.test(note.key) || typeof note.noteUrl !== "string") continue;
+        const url = note.noteUrl.trim();
+        if (!url) continue;
+        const excerpt = truncate((note.body ?? "").replace(/\s+/g, " ").trim(), 140);
         posts.push(
           withCategory({
             slug: note.key,
@@ -119,13 +118,13 @@ async function fetchNotePosts() {
             title: note.name,
             category: "other",
             keywords: (note.hashtags ?? []).map(({ hashtag }) => hashtag.name.replace(/^#/, "")),
-            externalUrl: note.noteUrl,
+            externalUrl: url,
             source: "note",
             image: smallEyecatch(note.eyecatch),
-            excerpt: truncate((note.body ?? "").replace(/\s+/g, " ").trim(), 140),
-            href: note.noteUrl,
-            url: note.noteUrl,
-            external: true,
+            excerpt,
+            description: truncate(excerpt, 110),
+            href: `/blogs/${note.key}`,
+            url,
           })
         );
       }
@@ -138,6 +137,20 @@ async function fetchNotePosts() {
 }
 
 const normalizeUrl = (url) => url.replace(/\/$/, "");
+
+export async function getPost(slug) {
+  const local = getLocalPosts();
+  const post = local.find((entry) => entry.slug === slug);
+  if (post) return post;
+  if (!NOTE_KEY_PATTERN.test(slug)) return null;
+
+  const note = (await fetchNotePosts()).find((entry) => entry.slug === slug);
+  if (!note) return null;
+  const original = normalizeUrl(note.externalUrl);
+  // A curated introduction also takes precedence when following an old card.
+  const curated = local.find((entry) => entry.externalUrl && normalizeUrl(entry.externalUrl) === original);
+  return curated ?? { ...note, url: absoluteUrl(note.href) };
+}
 
 // Local Markdown posts win over note posts with the same URL: they carry a
 // summary written for this site, which is what makes the page worth citing.
