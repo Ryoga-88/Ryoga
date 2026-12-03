@@ -164,7 +164,7 @@ R2移行時も写真のUUIDと既存の選別結果を維持し、掲載済み�
 
 ## R2の3枚確認
 
-- ブログは `https://ryoga-hanafusa.vercel.app/`。preenは無関係で、そちらのドメイン・DNS・サービスを変更しない。
+- ブログの正規URLは `https://ryoga-hanafusa.com/`。旧 `https://ryoga-hanafusa.vercel.app/` は転送用に維持する。preenは無関係で、そちらのドメイン・DNS・サービスを変更しない。
 - `scripts/previewR2Photos.cjs` / `scripts/lib/r2Preview.cjs` は `.env.local` のR2設定を使用する。専用バケット `ryoga-photos` とHTTPSの `workers.dev` 配信を使い、R2キーはCLIだけで読み込む。
 - 送信するのは掲載対象の `public/images/photos/` 内のWebPだけ。元画像や非公開カタログは送らない。R2のキーは `photos/<UUID>.webp` と `photos/<UUID>-thumb.webp`。
 - 同名のR2オブジェクトは条件付きPUTで上書きを防ぎ、内容が同じ場合だけ再利用する。削除操作は行わない。6ファイルすべての公開URLの取得・内容照合が成功してから `.local/photos/r2-preview.json` を保存する。

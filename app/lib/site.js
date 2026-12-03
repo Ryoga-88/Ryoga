@@ -1,7 +1,8 @@
-// Single source of truth for the site's identity. Change `url` here when a
-// custom domain is connected; canonical URLs, sitemap, feeds and JSON-LD follow.
+import { SITE_ORIGIN } from "./site-origin.mjs";
+
+// Canonical URLs, sitemap, feeds and JSON-LD all share the public origin.
 export const SITE = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://ryoga-hanafusa.vercel.app").replace(/\/$/, ""),
+  url: SITE_ORIGIN,
   name: "Ryoga.io",
   author: "花房 亮雅",
   authorEn: "Ryoga Hanafusa",
